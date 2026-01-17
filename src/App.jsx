@@ -50,6 +50,14 @@ import nomusic3 from "./assets/AudioTracks/Reject_withoutMe.mp3";
 import nomusic4 from "./assets/AudioTracks/Neutral_Base_IHateU.mp3";
 import nomusic5 from "./assets/AudioTracks/Reject1_TooGood.mp3";
 
+import { useNavigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import CelebrationPage from "./pages/CelebrationPage";
+
+
+
+
+
 const YesGifs = [yesgif0, yesgif1, yesgif2, yesgif3, yesgif4, yesgif5, yesgif6, yesgif7, yesgif8, yesgif9, yesgif10, yesgif11];
 const NoGifs = [nogif0, nogif0_1, nogif1, nogif2, nogif3, nogif4, nogif5, nogif6, nogif7, nogif8];
 const YesMusic = [yesmusic1, yesmusic3, yesmusic4, yesmusic2];
@@ -63,6 +71,14 @@ export default function Page() {
   const [isMuted, setIsMuted] = useState(false);
   const [popupShown, setPopupShown] = useState(false);
   const [yespopupShown, setYesPopupShown] = useState(false);
+
+  const [showCelebration, setShowCelebration] = useState(false);
+
+
+  const [yesClicked, setYesClicked] = useState(false);
+  const navigate = useNavigate();
+
+
 
   const gifRef = useRef(null); // Ref to ensure gif plays infinitely
   const yesButtonSize = noCount * 16 + 16;
@@ -179,6 +195,7 @@ export default function Page() {
   };
   
   const handleYesClick = () => {
+    setYesClicked(true); 
     if(!popupShown){ // Only for Swal Fire Popup
       setYesPressed(true);
     }
@@ -247,7 +264,7 @@ export default function Page() {
   useEffect(() => {
     if (yesPressed && noCount < 4 && !popupShown) {
       Swal.fire({
-        title: "I love you sooo Much!!!❤️, You’ve stolen my heart completely!!! 🥰💖 But itni pyaari ladki aur itni jaldi haan? Thoda aur nakhre karke mujhe tarpaao na! 🥰✨",
+        title: "I love you sooo Much!!!❤️, You’ve stolen my heart completely!!! 🥰💖 🥰✨",
         showClass: {
           popup: `
             animate__animated
@@ -274,7 +291,7 @@ export default function Page() {
   useEffect(() => {
     if (yesPressed && noCount > 3 && !yespopupShown) {
       Swal.fire({
-        title: "I love you so much!! ❤️ You are my everything, my joy, my forever. Every moment with you is a memory I’ll cherish forever, and my heart beats only for you.</br> Will you be the love of my life forever?",
+        title: "Novuuuuuu so much  mo uuguuliii!! ❤️ .Any time i see you i fall in love with you again and again (heeheeeee galat hua toh samjhaa dena). Every moment with you is a memory I’ll cherish forever, and my heart beats only for you.</br>",
         width: 800,
         padding: "2em",
         color: "#716add",
@@ -294,7 +311,7 @@ export default function Page() {
   useEffect(() => {
     if (noCount == 25) {
       Swal.fire({
-        title: "My love for you is endless, like the stars in the sky—shining for you every night, even if you don’t always notice. 🌟 I’ll wait patiently, proving every day that you’re my everything. ❤️ Please press ‘Yes’ and let’s make this a forever story. 🥰✨<br/>'True love never gives up; it grows stronger with time.'",
+        title: "I know I made a mistake, and I regret it from my heart. You mean everything to me. Please forgive me. ❤️ Please press ‘Yes’ and i will give you one Milkbar 🍫🍫. 🥰✨<br/>'Our love never gives up; it grows stronger with time.'",
         width: 850,
         padding: "2em",
         color: "#716add",
@@ -310,7 +327,12 @@ export default function Page() {
   }, [noCount]);
 
   return (
-    <>
+  <Routes>
+    <Route
+      path="/"
+      element={
+        <>
+
       <div className="fixed top-0 left-0 w-screen h-screen -z-10">
         <Spline scene="https://prod.spline.design/oSxVDduGPlsuUIvT/scene.splinecode" />
         {/* <Spline scene="https://prod.spline.design/ZU2qkrU9Eyt1PHBx/scene.splinecode" /> */}
@@ -327,8 +349,8 @@ export default function Page() {
               src={YesGifs[currentGifIndex]}
               alt="Yes Response"
             />
-            <div className="text-4xl md:text-6xl font-bold my-2" style={{ fontFamily: "Charm, serif", fontWeight: "700", fontStyle: "normal" }}>I Love You !!!</div>
-            <div  className="text-4xl md:text-4xl font-bold my-1" style={{ fontFamily: "Beau Rivage, serif", fontWeight: "500", fontStyle: "normal" }}> You’re the love of my life. </div> 
+            <div className="text-4xl md:text-6xl font-bold my-2" style={{ fontFamily: "Charm, serif", fontWeight: "700", fontStyle: "normal" }}>Noveeeeeeeee You myhh wifeeeeeeeeeeeeeeeee!!!</div>
+            <div  className="text-4xl md:text-4xl font-bold my-1" style={{ fontFamily: "Beau Rivage, serif", fontWeight: "500", fontStyle: "normal" }}> You’re the love of my life . </div> 
             <WordMareque />
           </>
         ) : (
@@ -345,7 +367,7 @@ export default function Page() {
               alt="Love Animation"
             />
             <h1 className="text-4xl md:text-6xl my-4 text-center">
-              Will you be my Valentine?
+              Will you forgive me for my mistake peeleeseee?
             </h1>
             <div className="flex flex-wrap justify-center gap-2 items-center">
               <button
@@ -357,6 +379,16 @@ export default function Page() {
               >
                 Yes
               </button>
+
+              {yesClicked && (
+  <button
+    className="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-lg mt-4"
+   onClick={() => navigate("/celebrate")}
+  >
+    🎉 Let’s Celebrate
+  </button>
+)}
+
               <button
                 onMouseEnter={handleMouseEnterNo}
                 onMouseLeave={handleMouseLeave}
@@ -385,23 +417,29 @@ export default function Page() {
         </button>
         <Footer />
       </div>
-    </>
-  );
+           </>
+      }
+    />
+
+    <Route path="/celebrate" element={<CelebrationPage />} />
+  </Routes>
+);
 }
+
 
 const Footer = () => {
   return (
     <a
       className="fixed bottom-2 right-2 backdrop-blur-md opacity-80 hover:opacity-95 border p-1 rounded border-rose-300"
-      href="https://github.com/UjjwalSaini07"
+      href=""
       target="_blank"
       rel="noopener noreferrer"
     >
-      Made with{" "}
+      Made By{" "}
       <span role="img" aria-label="heart">
         ❤️
       </span>
-      {" "}by Ujjwal
+      {" "}by Omkar
     </a>
   );
 };

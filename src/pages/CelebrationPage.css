@@ -1,0 +1,86 @@
+/* 🌊 Turquoise Magical Background */
+.celebration-page {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #00e5ff, #1de9b6, #00bcd4);
+  background-size: 300% 300%;
+  animation: bgFlow 8s ease infinite;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Title */
+.title {
+  color: white;
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+/* 🎠 3D Carousel Container */
+.carousel-3d {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  perspective: 1000px;
+}
+
+/* Each Image */
+.carousel-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  animation: rotate3D 12s linear infinite;
+  animation-delay: calc(var(--i) * -3s);
+}
+
+/* Big clear image */
+.carousel-item img {
+  width: 200px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+}
+
+/* 🔄 3D Horizontal Flip Animation */
+@keyframes rotate3D {
+  0% {
+    transform: translate(-50%, -50%) rotateY(0deg) translateZ(350px);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotateY(180deg) translateZ(350px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateY(360deg) translateZ(350px);
+    opacity: 1;
+  }
+}
+
+/* 📱 ANDROID RESPONSIVE */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .carousel-item img {
+    width: 150px;
+    height: 200px;
+  }
+
+  .carousel-3d {
+    height: 220px;
+  }
+}
